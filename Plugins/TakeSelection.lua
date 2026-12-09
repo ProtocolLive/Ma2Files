@@ -1,6 +1,6 @@
 -- Protocol Corporation Ltda
 -- t.me/FabioCarpi
--- Version 2026.10.01.00
+-- Version 2026.12.08.00
 
 -- Ma functions
 local Cmd = gma.cmd
@@ -43,7 +43,7 @@ function TakeSelection()
       Cmd('SelFix Effect ' .. i)
       Cmd('Group ' .. grupo)
     end
-    Cmd('Store Effect 1.' .. i .. '.*')
+    Cmd('Store Effect 1.' .. i .. '.* /nc')
     ProgressSet(progress, i)
   end
   if merge then
