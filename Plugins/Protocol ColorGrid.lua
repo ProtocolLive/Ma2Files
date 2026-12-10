@@ -1,6 +1,6 @@
 -- Protocol Corporation Ltda
 -- t.me/FabioCarpi
--- Version 2026.12.10.02
+-- Version 2026.12.10.03
 
 -- Ma functions
 local Cmd = gma.cmd
@@ -7394,31 +7394,56 @@ end
 local function ColorGrid()
   Groups = {} --For repeated use of the plugin
   GroupsGet()
-  ImageStart = tonumber(Input('Imagem inicial (Total ' .. GroupsCount * 12 + (12 * 3) .. ')', '100'))
+  ImageStart = Input('Imagem inicial (Total ' .. GroupsCount * 12 + (12 * 3) .. ')', '100')
+  if ImageStart == nil then
+    return
+  end
+  ImageStart = tonumber(ImageStart)
   if ImageStart == nil then
     Msgbox('ColorGrid', 'Número inválido')
     return
   end
-  ExecutorPage = tonumber(Input('Página do executor inicial', '100'))
+
+  ExecutorPage = Input('Página do executor inicial', '100')
+  if ExecutorPage == nil then
+    return
+  end
+  ExecutorPage = tonumber(ExecutorPage)
   if ExecutorPage == nil then
     Msgbox('ColorGrid', 'Número inválido')
     return
   end
-  ExecutorStart = tonumber(Input('Executor inicial (Total: ' .. GroupsCount .. ')', '101'))
+
+  ExecutorStart = Input('Executor inicial (Total: ' .. GroupsCount .. ')', '101')
+  if ExecutorStart == nil then
+    return
+  end
+  ExecutorStart = tonumber(ExecutorStart)
   if ExecutorStart == nil then
     Msgbox('ColorGrid', 'Número inválido')
     return
   end
-  MacroStart = tonumber(Input('Macro inicial (Total: ' .. GroupsCount * 12 + 12 .. ')', '100'))
+
+  MacroStart = Input('Macro inicial (Total: ' .. GroupsCount * 12 + 12 .. ')', '100')
+  if MacroStart == nil then
+    return false
+  end
+  MacroStart = tonumber(MacroStart)
   if MacroStart == nil then
     Msgbox('ColorGrid', 'Número inválido')
     return false
   end
-  LayoutStart = tonumber(Input('Layout para o ColorGrid', '1'))
+
+  LayoutStart = Input('Layout para o ColorGrid', '1')
+  if LayoutStart == nil then
+    return
+  end
+  LayoutStart = tonumber(LayoutStart)
   if LayoutStart == nil then
     Msgbox('ColorGrid', 'Número inválido')
     return
   end
+
   ImagesCreate()
   ExecutorsCreate()
   MacrosCreate()
