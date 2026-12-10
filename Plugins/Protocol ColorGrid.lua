@@ -1,6 +1,6 @@
 -- Protocol Corporation Ltda
 -- t.me/FabioCarpi
--- Version 2026.12.10.04
+-- Version 2026.12.10.05
 
 -- Ma functions
 local Cmd = gma.cmd
@@ -7318,6 +7318,8 @@ local function MacroToLayout()
   local x = 0.5
   local y = 0.5
   local macros = {}
+  local LabelAll
+  local Labels = {}
 
   --Todos
   for i = 1, 12 do
@@ -7336,6 +7338,12 @@ local function MacroToLayout()
     ]])
     x = x + 1
   end
+
+  LabelAll = [[
+    <LayoutElement text_align_flags="18" font_size="Big" center_x="-1" center_y="]] .. y .. [[" size_h="2.088" size_w="3.24" background_color="00000000" border_color="00000000" icon="None" text="ALL" show_id="1" show_name="1" show_type="1" show_dimmer_bar="Off" show_dimmer_value="Off" select_group="1">
+      <image />
+    </LayoutElement>
+  ]]
 
   --Grupos
   for index, Grupo in pairs(Groups) do
@@ -7357,6 +7365,11 @@ local function MacroToLayout()
       ]])
       x = x + 1
     end
+    table.insert(Labels, [[
+      <LayoutElement text_align_flags="18" font_size="Big" center_x="-1" center_y="]] .. y .. [[" size_h="2.088" size_w="3.24" background_color="00000000" border_color="00000000" icon="None" text="]] .. Property(Grupo, 'Name') .. [[" show_id="1" show_name="1" show_type="1" show_dimmer_bar="Off" show_dimmer_value="Off" select_group="1">
+        <image />
+      </LayoutElement>
+    ]])
   end
 
   y = y + 1.5
@@ -7380,6 +7393,9 @@ local function MacroToLayout()
           <CObjects>
             ]] .. table.concat(macros, "\n") .. [[
           </CObjects>
+          <Texts>]] ..
+            LabelAll .. table.concat(Labels, '\n') ..
+          [[</Texts>
         </LayoutData>
       </Group>
     </MA>
