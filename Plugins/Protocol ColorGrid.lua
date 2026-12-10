@@ -1,6 +1,6 @@
 -- Protocol Corporation Ltda
 -- t.me/FabioCarpi
--- Version 2026.12.10.00
+-- Version 2026.12.10.01
 
 -- Ma functions
 local Cmd = gma.cmd
@@ -7397,9 +7397,12 @@ local function ColorGrid()
     return
   end
   ExecutorPage = tonumber(Input('Página do executor inicial', '100'))
+  if ExecutorPage == nil then
+    Msgbox('ColorGrid', 'Número inválido')
+    return
+  end
   ExecutorStart = tonumber(Input('Executor inicial (Total: ' .. GroupsCount .. ')', '101'))
-  if ExecutorPage == nil
-  or ExecutorStart == nil then
+  if ExecutorStart == nil then
     Msgbox('ColorGrid', 'Número inválido')
     return
   end
