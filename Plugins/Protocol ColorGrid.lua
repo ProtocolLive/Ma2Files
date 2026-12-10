@@ -1,6 +1,6 @@
 -- Protocol Corporation Ltda
 -- t.me/FabioCarpi
--- Version 2026.12.10.01
+-- Version 2026.12.10.02
 
 -- Ma functions
 local Cmd = gma.cmd
@@ -30,6 +30,7 @@ end
 
 --Plugin
 local Debug = false
+local ExecColor = false
 local Gels = Handle('Gels."MA colors"')
 local Dir = VarGet('PATH')
 local GroupsCount = 0
@@ -7119,7 +7120,9 @@ local function ExecutorsCreate()
       Cmd('Label ' .. str2 .. ' "' .. Gel ..'"')
       rgb = Explode(' ', rgb)
       Cmd('Appearance ' .. str2 .. ' /r=' .. rgb[1] .. ' /g=' .. rgb[2] .. ' /b=' .. rgb[3])
-      Cmd('Assign ' .. str2 .. ' /cmd="Appearance ' .. str1 .. ' /r=' .. rgb[1] .. ' /g=' .. rgb[2] .. ' /b=' .. rgb[3] .. '"')
+      if ExecColor then
+        Cmd('Assign ' .. str2 .. ' /cmd="Appearance ' .. str1 .. ' /r=' .. rgb[1] .. ' /g=' .. rgb[2] .. ' /b=' .. rgb[3] .. '"')
+      end
     end
     Cmd('Goto ' .. str1 .. ' Cue 1')
     Executor = Executor + 1
