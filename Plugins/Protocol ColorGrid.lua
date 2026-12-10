@@ -1,6 +1,6 @@
 -- Protocol Corporation Ltda
 -- t.me/FabioCarpi
--- Version 2026.12.10.03
+-- Version 2026.12.10.04
 
 -- Ma functions
 local Cmd = gma.cmd
@@ -7103,8 +7103,8 @@ local function ExecutorsCreate()
       Echo('Criando executor ' .. ExecutorPage .. '.' .. Executor .. ' - ' .. Property(Grupo, 'Name'))
     end
     Cmd('Group ' .. Property(Grupo, 'No.'))
-    Cmd('Delete ' .. str1 .. ' /nc')
-    Cmd('Store ' .. str1)
+    Cmd('Store Page ' .. ExecutorPage)
+    Cmd('Store ' .. str1 .. ' /o /nc')
     Cmd('Label ' .. str1 .. ' "' .. Property(Grupo, 'Name') .. '"')
     for i = 0, Count(Gels) - 1 do
       str2 = str1 .. ' Cue ' .. i + 1
